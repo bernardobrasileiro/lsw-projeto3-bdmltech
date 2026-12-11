@@ -1,12 +1,16 @@
-
+/* =========================================================
+   BMDLTech - estilos
+   3 cores do Figma: azul-marinho, ferrugem e laranja-claro
+   1 fonte: JetBrains Mono
+   ========================================================= */
 
 :root {
- 
+  /* As 3 cores do Figma */
   --cor-marinho: #1b2537;
   --cor-ferrugem: #a0523a;
   --cor-laranja: #ffb366;
 
- 
+  /* Apoio (neutros e alerta) */
   --branco: #ffffff;
   --cinza-painel: #d9d9d9;
   --cinza-botao: #e4e4e4;
@@ -14,6 +18,7 @@
 
   --fonte: "JetBrains Mono", "Courier New", monospace;
 
+  /* Tema claro (padrão do CSS) */
   --fundo: #f4f1ec;
   --texto: #1b2537;
   --texto-suave: #4a5568;
@@ -25,6 +30,7 @@
   --card-borda: #cfc8bb;
 }
 
+/* Tema escuro: é o visual do Figma e o que a página abre por padrão */
 body.tema-escuro {
   --fundo: #1b2537;
   --texto: #ffffff;
@@ -56,14 +62,16 @@ body {
   transition: background 0.25s, color 0.25s;
 }
 
+/* ---------- Classes obrigatórias do projeto (R02) ---------- */
 .oculto {
-  display: none;
+  display: none !important;
 }
 
 .card--marcado {
   border-left: 5px solid var(--cor-alerta);
 }
 
+/* ---------- Cabeçalho ---------- */
 .cabecalho {
   width: 100%;
   max-width: 1000px;
@@ -109,6 +117,7 @@ body {
   max-width: 60ch;
 }
 
+/* ---------- Área principal ---------- */
 .principal {
   flex: 1;
   width: 100%;
@@ -117,6 +126,7 @@ body {
   padding: 0 1.5rem 3rem;
 }
 
+/* Mensagem de erro / sucesso / informação */
 .mensagem {
   margin: 0;
   font-weight: 700;
@@ -146,6 +156,7 @@ body {
   border: 1px solid var(--cor-ferrugem);
 }
 
+/* ---------- Busca, filtro e contador ---------- */
 .controles {
   display: grid;
   gap: 1rem;
@@ -209,6 +220,7 @@ body {
   color: var(--texto-suave);
 }
 
+/* ---------- Lista e cards (criados pelo JavaScript) ---------- */
 .lista {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -245,11 +257,13 @@ body {
   font-weight: 500;
 }
 
+/* Texto de alerta do card marcado para reposição */
 .card__alerta {
   font-weight: 700;
   color: var(--cor-alerta);
 }
 
+/* Ícone "!" no card marcado, como no Figma */
 .card--marcado::before {
   content: "!";
   position: absolute;
@@ -296,6 +310,7 @@ body {
   background: var(--cor-laranja);
 }
 
+/* ---------- Cadastro ---------- */
 .cadastro {
   margin-top: 2.5rem;
 }
@@ -356,6 +371,7 @@ body {
   filter: brightness(1.12);
 }
 
+/* ---------- Foco visível (acessibilidade) ---------- */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
@@ -363,6 +379,7 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
+/* ---------- Rodapé ---------- */
 .rodape {
   padding: 2rem 1.5rem 1.25rem;
   color: var(--cor-marinho);
@@ -402,6 +419,7 @@ select:focus-visible {
   font-size: 0.7rem;
 }
 
+/* ---------- Telas maiores ---------- */
 @media (min-width: 700px) {
   .controles {
     grid-template-columns: 1fr auto;
@@ -429,4 +447,32 @@ select:focus-visible {
   body {
     transition: none;
   }
+}
+
+.relogio {
+  margin-left: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.resumo {
+  margin: 0 0 1rem;
+  color: var(--texto-suave);
+}
+
+.resumo strong {
+  font-size: 1.1rem;
+  color: var(--rotulo);
+}
+
+.cotacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.cotacao p {
+  margin: 0;
 }
