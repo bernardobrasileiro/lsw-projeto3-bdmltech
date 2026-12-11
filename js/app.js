@@ -63,9 +63,10 @@ function aplicarFiltros() {
 campoBusca.addEventListener("input", aplicarFiltros);
 filtro.addEventListener("change", aplicarFiltros);
 
-function iniciar() {
+async function iniciar() {
   aplicarPreferencias();
-  itens = carregarItens() || ITENS_INICIAIS;
+  itens = carregarItens() || await buscarItensDoServidor();
+  salvarItens(itens);
   renderizar(itens);
   darBoasVindas();
 }
