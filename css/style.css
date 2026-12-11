@@ -1,12 +1,11 @@
 
-
 :root {
- 
+  /* As 3 cores do Figma */
   --cor-marinho: #1b2537;
   --cor-ferrugem: #a0523a;
   --cor-laranja: #ffb366;
 
- 
+  /* Apoio (neutros e alerta) */
   --branco: #ffffff;
   --cinza-painel: #d9d9d9;
   --cinza-botao: #e4e4e4;
@@ -14,6 +13,7 @@
 
   --fonte: "JetBrains Mono", "Courier New", monospace;
 
+  /* Tema claro (padrão do CSS) */
   --fundo: #f4f1ec;
   --texto: #1b2537;
   --texto-suave: #4a5568;
@@ -57,10 +57,10 @@ body {
 }
 
 .oculto {
-  display: none;
+  display: none !important;
 }
 
-.card--marcado {
+.card.card--marcado {
   border-left: 5px solid var(--cor-alerta);
 }
 
@@ -429,4 +429,32 @@ select:focus-visible {
   body {
     transition: none;
   }
+}
+
+.relogio {
+  margin-left: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.resumo {
+  margin: 0 0 1rem;
+  color: var(--texto-suave);
+}
+
+.resumo strong {
+  font-size: 1.1rem;
+  color: var(--rotulo);
+}
+
+.cotacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.cotacao p {
+  margin: 0;
 }

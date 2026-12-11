@@ -10,17 +10,18 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="tema-escuro">
- 
+
   <header class="cabecalho">
     <h1 class="logo">BMDL<span>Tech</span></h1>
     <button type="button" id="btn-tema" class="btn-tema">Tema claro</button>
+    <span id="relogio" class="relogio"></span>
     <p class="boas-vindas">Seja bem-vindo(a) ao gerenciador de estoque da nossa loja tech!</p>
   </header>
- 
+
   <main class="principal">
- 
+
     <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
- 
+
     <section class="controles" aria-label="Busca e filtro">
       <div class="busca">
         <input type="search" id="campo-busca" placeholder="Buscar" aria-label="Buscar produto">
@@ -29,7 +30,7 @@
           <line x1="14.5" y1="14.5" x2="20" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </div>
- 
+
       <div class="filtro">
         <label for="filtro">Filtrar</label>
         <select id="filtro">
@@ -40,39 +41,46 @@
           <option value="acessorios">Acessórios</option>
         </select>
       </div>
- 
+
       <p id="contador" class="contador" aria-live="polite"></p>
     </section>
- 
-    <section aria-label="Produtos em estoque">
 
+    <p class="resumo">Produtos cadastrados: <strong id="total">0</strong></p>
+
+    <section aria-label="Produtos em estoque">
+      <!-- Os cards são criados pelo JavaScript (criarCard em componentes.js) -->
       <div id="lista" class="lista"></div>
     </section>
- 
+
+    <section class="cotacao" aria-label="Cotação do dólar">
+      <button type="button" id="btn-dolar" class="btn-card">Ver cotação do dólar</button>
+      <p id="resultado-dolar" aria-live="polite"></p>
+    </section>
+
     <section class="cadastro" aria-labelledby="titulo-cadastro">
       <h2 id="titulo-cadastro">Cadastrar produto</h2>
- 
+
       <form id="form-cadastro" class="formulario">
         <div class="campo">
           <label for="campo-nome">Produto</label>
           <input type="text" id="campo-nome" placeholder="Ex.: Notebook Dell 8GB RAM">
         </div>
- 
+
         <div class="campo">
           <label for="campo-marca">Marca</label>
           <input type="text" id="campo-marca" placeholder="Ex.: Dell">
         </div>
- 
+
         <div class="campo">
           <label for="campo-quantidade">Quantidade</label>
           <input type="number" id="campo-quantidade" min="0" step="1" placeholder="Ex.: 2">
         </div>
- 
+
         <div class="campo">
           <label for="campo-preco">Preço (R$)</label>
           <input type="number" id="campo-preco" min="0" step="0.01" placeholder="Ex.: 6000.00">
         </div>
- 
+
         <div class="campo">
           <label for="campo-categoria">Categoria</label>
           <select id="campo-categoria">
@@ -82,13 +90,13 @@
             <option value="acessorios">Acessórios</option>
           </select>
         </div>
- 
+
         <button type="submit" class="btn-cadastrar">Cadastrar</button>
       </form>
     </section>
- 
+
   </main>
- 
+
   <footer class="rodape">
     <div class="rodape__conteudo">
       <div class="equipe">
@@ -104,12 +112,15 @@
     </div>
     <small>© 2026 BMDLTech. Todos os direitos reservados.</small>
   </footer>
- 
+
+
   <script src="js/elementos.js"></script>
   <script src="js/dados.js"></script>
   <script src="js/armazenamento.js"></script>
   <script src="js/componentes.js"></script>
   <script src="js/preferencias.js"></script>
+  <script src="js/tempo.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
