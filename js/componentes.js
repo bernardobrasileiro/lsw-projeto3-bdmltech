@@ -1,6 +1,13 @@
+let temporizadorMensagem;
+
 function mostrarMensagem(texto, tipo = "info") {
   mensagem.textContent = texto;
   mensagem.className = `mensagem mensagem--${tipo}`;
+  clearTimeout(temporizadorMensagem);
+  temporizadorMensagem = setTimeout(() => {
+    mensagem.textContent = "";
+    mensagem.className = "mensagem";
+  }, 3000);
 }
 
 function criarBotao(texto, acao, classe) {
@@ -61,6 +68,7 @@ function renderizar(dados) {
     lista.appendChild(criarCard(item));
   });
   aplicarFiltros();
+  animarNumero(document.querySelector("#total"), dados.length);
 }
 
 lista.addEventListener("click", (event) => {
