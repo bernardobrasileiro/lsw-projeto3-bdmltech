@@ -45,19 +45,21 @@ Este projeto consiste na terceira avaliação da disciplina de Linguagens de Scr
 
 ```
 projeto/
-│
-├── index.html
-│
 ├── css/
 │   └── style.css
-│
-└── js/
-    ├── elementos.js
-    ├── dados.js
-    ├── armazenamento.js
-    ├── componentes.js
-    ├── preferencias.js
-    └── app.js
+├── js/
+│   ├── api.js
+│   ├── app.js
+│   ├── armazenamento.js
+│   ├── componentes.js
+│   ├── dados.js
+│   ├── elementos.js
+│   ├── preferencias.js
+│   ├── servidor.js
+│   └── tempo.js
+├── icone.png
+├── index.html
+└── README.md
 ```
 
 ### Responsabilidade dos arquivos JavaScript
@@ -77,10 +79,10 @@ O projeto pode ser acessado de duas maneiras:
 
 1. GitHub Pages
 
-Acesse a aplicação diretamente pelo navegador, sem precisar baixar os arquivos:
+    Acesse a aplicação diretamente pelo navegador, sem precisar baixar os arquivos:
 
-[Acessar o site](https) //adicionar
-
+    [Clique aqui para acessar o site](https://bernardobrasileiro.github.io/lsw-projeto3-bdmltech/)   
+--
 2. Live Server
 
 * Para executar o projeto localmente, siga os passos:
@@ -90,6 +92,16 @@ Acesse a aplicação diretamente pelo navegador, sem precisar baixar os arquivos
 * Abra o arquivo index.html e clique em Open with Live Server.
 * A aplicação será aberta automaticamente no navegador.
 
-### Extra
+### Aplicações extras
+
+Além das funcionalidades obrigatórias, foram implementados recursos extras para explorar conceitos de programação assíncrona, consumo de APIs e utilização do Node.js.
+
+E1 — Temporizadores: Desaparecimento automático das mensagens após 3 segundos e relógio atualizado a cada segundo, utilizando setTimeout e setInterval.
+
+E2 — Animação: Contador de itens com animação progressiva utilizando requestAnimationFrame.
+
+E3 — API pública: Consulta e exibição da cotação do dólar (USD-BRL) utilizando fetch e async/await, com tratamento de erros.
+
+E4 — Servidor Node.js: Criação de servidor com o módulo http para disponibilizar e fornecer os dados da aplicação.
 
 ---
